@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
 
+import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+
 contract TokenVesting{
-
-
+    
 ERC20 public token;
 address public beneficiary;
 uint256 public cliff;
@@ -39,11 +40,11 @@ function release() public {
     token.transfer(beneficiary, unreleased);
 }
 
-function releasableAmount() public {
+function releasableAmount() public view returns (uint256) {
     return vestedAmount() - released;
 }
 
-function vestedAmount() public {
+function vestedAmount() public view returns (uint256) {
     if(block.timestamp<cliff){
         return 0;
     }else if(block.timestamp >= start + duration){
