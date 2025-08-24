@@ -1,66 +1,18 @@
-## Foundry
+# Token Vesting Smart Contract
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A simple and secure **ERC20 token vesting contract** that allows tokens to be released gradually to a beneficiary, following a **cliff period** and **vesting schedule**.  
+This contract is useful for founders, employees, or investors who should receive tokens over time instead of all at once.
 
-Foundry consists of:
+---
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## ✨ Features
+- **Cliff period**: Tokens cannot be released until a predefined time has passed.
+- **Linear vesting**: Tokens are released proportionally every month.
+- **Customizable schedule**:
+  - `start` date
+  - `cliff` duration (in months)
+  - `total vesting duration` (in months)
+- **Beneficiary protection**: Only the assigned beneficiary can release tokens.
+- **Events**: Emits an event when tokens are released.
 
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
-```
-
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+---
